@@ -36,6 +36,8 @@
 	- tesser/jupyter/fit_induct_sr_comm_gqw_a10.ipynb
 - use AIC weights to compare models of the inference task
 	- tesser/jupyter/fit_induct_model_comp.ipynb
+- demonstrate model behavior under different parameter values
+  - tesser/jupyter/demo_sr.ipynb
 
 # Analysis on a cluster
 
