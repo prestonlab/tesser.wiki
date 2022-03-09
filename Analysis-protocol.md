@@ -10,7 +10,7 @@
 - python -m ipykernel install --user --name tesser
 
 ## Launch Jupyter
-- . .profile
+- . .profile  # this needs to be edited for your environment
 - jupyter lab &
 
 ## Behavioral analysis
