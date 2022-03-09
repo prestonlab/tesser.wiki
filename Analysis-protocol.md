@@ -3,7 +3,7 @@
 ## Install scripts
 - conda create -n tesser python=3.7
 - conda activate tesser
-- git clone git@github.com:prestonlab/tesser.git
+- git clone https://github.com/prestonlab/tesser.git
 - cd tesser
 - pip install -e .
 - pip install jupyterlab
@@ -43,7 +43,7 @@
 
 ## Installing on Frontera cluster
 - cd ~/analysis
-- git clone git@github.com:prestonlab/tesser.git
+- git clone https://github.com/prestonlab/tesser.git
 - python3 -m venv $STOCKYARD/lonestar/venv/tesser3
 - . ~/analysis/tesser/.profile
 - pip install -U pip
