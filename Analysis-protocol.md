@@ -83,6 +83,7 @@ pip install -e ~/analysis/tesser
 * transform the mPFC ROI
   * `antsRegistrationSyN.sh -d 3 -f tpl-MNI152NLin2009cAsym_res-01_desc-brain_T1w.nii.gz -m MNI152_T1_1mm_brain.nii.gz -o transform -n 56`
   * `antsApplyTransforms -d 3 -e 0 -i  -r tpl-MNI152NLin2009cAsym_res-01_desc-brain_T1w.nii.gz -o tpl-MNI152NLin2009cAsym_res-01_desc-mpfc_mask.nii.gz -n MultiLabel -t transform1Warp.nii.gz -t transform0GenericAffine.mat`
+  * `tesser_mpfc_prob.sh ~/scratch/tesser/derivatives/model/ MNI152NLin2009cAsym`
 
 ## Preparing preprocessed data for modeling
 * smooth the functional data
