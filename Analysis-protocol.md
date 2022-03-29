@@ -65,6 +65,10 @@
 ## Preparing ROI masks
 - create template space masks
 	- slaunch -J template_rois "tesser_template_rois.sh /work2/03206/mortonne/frontera/.cache/templateflow/ MNI152NLin2009cAsym ~/scratch/tesser/derivatives/model/ {}" $SUBJNOS -N 2 -n 38 -p development -r 00:30:00
+- create IFG masks from FreeSurfer output (run through fMRIprep 20.2.1)
+        - ezlaunch -J fs_prob "tesser_fs_prob.sh ~/scratch/tesser/derivatives/fmriprep-20.2.1/freesurfer MNI152NLin2009cAsym ~/scratch/tesser/derivatives/model/" -N 1 -n 1 -p development -r 00:30:00
+- create hippocampus masks from FreeSurfer hippocampus/amygdala segmentation (run separately using FreeSurfer 7.1.1)
+        - ezlaunch -J fs_prob "tesser_fshs_prob.sh ~/work/tesser MNI152NLin2009cAsym ~/scratch/tesser/derivatives/model/" -N 1 -n 1 -p development -r 00:30:00
 - create a gray matter mask with cortical and subcortical ROIs only
 	- tesser_gray_prob.sh ~/scratch/tesser/derivatives/fmriprep-20.2.1/fmriprep/ MNI152NLin2009cAsym ~/scratch/tesser/derivatives/model/
 - transform the mPFC ROI
