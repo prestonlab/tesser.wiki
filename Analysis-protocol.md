@@ -103,12 +103,12 @@ pip install -e ~/analysis/tesser
   * ibrun throws warnings about not being able to access some queue, but everything runs as expected otherwise; there’s a separate node for each subject with the right number of processes per node
 * run randomise to determine voxel-level significance
   * `ezlaunch -J randomise "tesser_randomise.sh ~/scratch/tesser/derivatives/model/results/beta/smooth4mm/gray/ withinMinusAcross community 5000" -N 1 -n 1 -p development -r 02:00:00`
-    * the version of randomise in fsl 6.0.4 was crashing in a really uninformative way, just saying that there was an unexpected error. fsl 5.0.11 works fine though. However, loading the other module for some reason didn’t update the path. So `tesser_randomise.sh` uses the FSLDIR variable to find the right programs
-* run randomise weighted by performance
+    * the version of randomise in fsl 6.0.4 was crashing in a really uninformative way, just saying that there was an unexpected error. fsl 5.0.11 works fine though. However, loading the other module for some reason didn’t update the path. So `tesser_randomise.sh` uses the `FSLDIR` variable to find the right programs
+* run `randomise` weighted by performance
   * create a community_bias directory
-    * copy the model.* files there
-    * copy the zstat_all.nii.gz image from the community directory
-    * copy the mask.nii.gz image from the community directory
+    * copy the `model.*` files there
+    * copy the `zstat_all.nii.gz` image from the community directory
+    * copy the `mask.nii.gz` image from the community directory
   * `ezlaunch -J randomise "$FSLDIR/bin/randomise -i zstat_all.nii.gz -o zstat -D -m mask.nii.gz -d model.mat -t model.con -e model.grp -n 5000 -x --uncorrp" -N 1 -n 1 -p development -r 02:00:00`
 
 ## Small volume correction
